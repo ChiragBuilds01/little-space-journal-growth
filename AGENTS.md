@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Lead forms submit via server functions in src/lib/leads.functions.ts using the admin client; lead tables have RLS on with no public policies, so leads are never readable from the browser.
+- Shared zod schemas live in src/lib/leads.schema.ts so client and server validate identically; spam guard = honeypot + minimum fill time.
+- Popups are opened through useModals()/<Cta> from src/components/site/modal-context.tsx; header, footer and dialogs live in __root.tsx so every page can open them.
+- Journal PDF URL is configured in src/lib/site-config.ts (JOURNAL_PDF_URL); null shows a "not configured" note instead of a link.
